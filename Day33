@@ -1,0 +1,27 @@
+"""
+Day 33 Activity: Correlation Heatmaps
+Tasks:
+1) Compute correlation matrix
+2) Plot heatmap with annotations
+"""
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1) Load dataset
+df = pd.read_csv("data/day33_corr.csv")
+
+# 2) Compute correlation matrix
+corr_matrix = df.corr()
+
+# 3) Plot heatmap
+plt.figure(figsize=(8,6))
+sns.heatmap(
+    corr_matrix,
+    annot=True,        # show numbers inside cells
+    cmap="coolwarm",   # color palette
+    fmt=".2f"          # round to 2 decimal places
+)
+plt.title("Correlation Heatmap")
+plt.show()
